@@ -1,0 +1,267 @@
+{
+  "version": "1.4",
+  "description": "资讯采集源配置 - 支持 web/api/keyword_search 三种源类型（v1.1 新增 keyword_search；v1.3 新增 kw-pm-agent-skills 专项搜索 PM Skill 推荐内容；v1.4 新增 6 个官方 changelog 源 + keyword_search 全部加 date_filter 强制近 7 天）",
+  "last_updated": "2026-08-05",
+  "sources": [
+    {
+      "id": "36kr-ai",
+      "name": "36氪 AI前沿",
+      "url": "https://36kr.com/information/AI/",
+      "type": "web",
+      "category": "AI资讯",
+      "enabled": true,
+      "note": "36氪AI频道，关注AI行业动态与创投"
+    },
+    {
+      "id": "woshipm-ai",
+      "name": "人人都是产品经理 AI专栏",
+      "url": "https://www.woshipm.com/category/it/ai",
+      "type": "web",
+      "category": "AI产品",
+      "enabled": true,
+      "note": "产品经理视角的AI文章，关注AI产品设计、应用落地"
+    },
+    {
+      "id": "geekpark",
+      "name": "极客公园",
+      "url": "https://www.geekpark.net/",
+      "type": "web",
+      "category": "科技综合",
+      "enabled": true,
+      "note": "科技前沿资讯，覆盖AI、硬件、互联网"
+    },
+    {
+      "id": "xinzhiyuan",
+      "name": "新智元",
+      "url": "https://www.xinzhiyuan.com/",
+      "type": "web",
+      "category": "AI深度",
+      "enabled": true,
+      "note": "AI领域深度内容，技术趋势与产业分析"
+    },
+    {
+      "id": "aliyun-ai",
+      "name": "阿里云AI社区",
+      "url": "https://developer.aliyun.com/group/ai",
+      "type": "web",
+      "category": "AI技术",
+      "enabled": true,
+      "note": "阿里云AI开发者社区，关注技术实践"
+    },
+    {
+      "id": "aihot-selected",
+      "name": "AI HOT 精选",
+      "url": "https://aihot.virxact.com/api/public/items",
+      "type": "api",
+      "api_params": {
+        "mode": "selected",
+        "since": "dynamic_24h",
+        "take": 50
+      },
+      "category": "AI综合精选",
+      "enabled": true,
+      "note": "AI HOT 每日精选，24小时时间窗"
+    },
+    {
+      "id": "kw-dify-workflow",
+      "name": "Dify 工作流教程",
+      "type": "keyword_search",
+      "search_queries": [
+        "Dify 工作流 搭建 教程 新功能 2026",
+        "Dify 多Agent 工作流 实战 编排",
+        "Dify 知识库 流水线 RAG 技巧",
+        "Dify 插件 触发器 自动化 教程"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "workflow_tools",
+      "category": "工作流工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "关键词搜索 Dify 工作流搭建技巧与最新教程（v1.4 加 date_filter 强制近 7 天）"
+    },
+    {
+      "id": "kw-coze-workflow",
+      "name": "扣子 Coze 工作流教程",
+      "type": "keyword_search",
+      "search_queries": [
+        "扣子 Coze 工作流 搭建 技巧 教程 2026",
+        "扣子3.0 Agent 团队 协作 实战",
+        "Coze 智能体 技能包 配置 案例",
+        "扣子编程 工作流 自动化 实操"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "workflow_tools",
+      "category": "工作流工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "关键词搜索扣子Coze工作流搭建与Agent协作教程（v1.4 加 date_filter）"
+    },
+    {
+      "id": "kw-workflow-compare",
+      "name": "工作流平台对比与技巧",
+      "type": "keyword_search",
+      "search_queries": [
+        "Dify Coze 对比 选型 工作流平台 2026",
+        "低代码 AI 工作流 搭建 最佳实践",
+        "AI 工作流 编排 产品经理 效率提升"
+      ],
+      "results_per_query": 2,
+      "preference_dimension": "workflow_tools",
+      "category": "工作流工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "工作流平台对比、选型建议、最佳实践（v1.4 加 date_filter）"
+    },
+    {
+      "id": "kw-pm-agent-tools",
+      "name": "PM Agent 工具资讯",
+      "type": "keyword_search",
+      "search_queries": [
+        "SeaWork 新功能 使用技巧 教程 2026",
+        "Qoder 产品经理 Agent 工具 新版本",
+        "产品经理 AI Agent 工具推荐 效率 2026",
+        "TRAE Work Agent 自动化 使用技巧"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "pm_agent_tools",
+      "category": "Agent工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "关键词搜索产品经理向AI Agent工具的新功能与使用技巧（v1.4 加 date_filter + 板块定位改为所有 Agent 工具）"
+    },
+    {
+      "id": "kw-agent-tool-compare",
+      "name": "Agent 工具对比与实操",
+      "type": "keyword_search",
+      "search_queries": [
+        "SeaWork Qoder TRAE 对比 选型 2026",
+        "AI Agent 产品经理 工作流 自动化 案例",
+        "Agent 工具 串联 协作 效率 实战"
+      ],
+      "results_per_query": 2,
+      "preference_dimension": "pm_agent_tools",
+      "category": "Agent工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "Agent工具横向对比、串联使用、效率案例（v1.4 加 date_filter）"
+    },
+    {
+      "id": "kw-pm-agent-skills",
+      "name": "PM Skill 推荐与必装技能",
+      "type": "keyword_search",
+      "search_queries": [
+        "SeaWork 必装技能 推荐 2026",
+        "SeaWork SkillHub 技能包 推荐",
+        "产品经理 必装 Skill PPT Excel 报告",
+        "AI 工具 技能推荐 效率提升 教程",
+        "SeaWork PRD 原型 竞品分析 技能",
+        "SeaWork 合同审查 合规审查 技能"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "pm_agent_tools",
+      "category": "Agent工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "v1.3 新增——专项搜索适配PM工作场景的Skill推荐/必装技能/SkillHub 评测。v1.4 提示：跨早报去重已加 Skill 名称主题级匹配，7 天内同主题只推 1 次。",
+      "push_freq_limit_days": 7
+    },
+    {
+      "id": "api-dify-changelog",
+      "name": "Dify 官方 changelog",
+      "type": "api",
+      "url": "https://github.com/langgenius/dify/releases.atom",
+      "category": "工作流工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "v1.4 新增——Dify 官方 GitHub releases RSS 源。直接获取 Dify 最新版本号/功能更新，避免 keyword_search 抓到 5 月份的历史长文。",
+      "preference_dimension": "workflow_tools"
+    },
+    {
+      "id": "api-coze-changelog",
+      "name": "扣子 Coze 官方更新",
+      "type": "keyword_search",
+      "search_queries": [
+        "扣子 3.0 官方更新 site:coze.cn",
+        "扣子 智能体 最新功能 2026",
+        "Coze 官方 changelog 更新日志"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "workflow_tools",
+      "category": "工作流工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "v1.4 新增——扣子 Coze 官方更新源。"
+    },
+    {
+      "id": "api-workbuddy-changelog",
+      "name": "SeaWork 官方更新",
+      "type": "keyword_search",
+      "search_queries": [
+        "SeaWork 新版本 site:workbuddy.cloud",
+        "SeaWork 更新日志 2026",
+        "SeaWork SkillHub 新技能"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "pm_agent_tools",
+      "category": "Agent工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "v1.4 新增——SeaWork 官方更新源。"
+    },
+    {
+      "id": "api-qoder-changelog",
+      "name": "Qoder 官方 changelog",
+      "type": "web",
+      "url": "https://qoder.dev/changelog",
+      "category": "Agent工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "v1.4 新增——Qoder 官方 changelog 页。"
+    },
+    {
+      "id": "kw-agent-tools-new",
+      "name": "通用 Agent 工具新版本",
+      "type": "keyword_search",
+      "search_queries": [
+        "Cursor 新功能 2026 最新",
+        "Claude Code 工具 新版本",
+        "SeaWork Agent 工具 新功能",
+        "Devin AI 工具 更新",
+        "AutoGen CrewAI 新版本"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "pm_agent_tools",
+      "category": "Agent工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "v1.4 新增——通用 Agent 工具新版本资讯（不限于 SeaWork），覆盖 Cursor / Claude Code / SeaWork / Devin / AutoGen 等。"
+    },
+    {
+      "id": "kw-ai-new-tools",
+      "name": "近期新 AI 工具/开源工具",
+      "type": "keyword_search",
+      "search_queries": [
+        "GitHub trending AI 工具 2026",
+        "Hugging Face 热门 Spaces 最新 2026",
+        "page-agent 开源 阿里 2026",
+        "AI Chrome 扩展 新发布 2026",
+        "新 AI 工具 推荐 2026 开源"
+      ],
+      "results_per_query": 3,
+      "preference_dimension": "ai_tools",
+      "category": "AI工具",
+      "enabled": true,
+      "date_filter": "last_7_days",
+      "note": "v1.5 新增——专门搜索近期新颖 AI 工具/开源工具，覆盖 GitHub trending / Hugging Face Spaces / 大厂新发布开发者工具 / Chrome 扩展。不限 toB/toC，只看'新不新'和'对工作有没有潜在帮助'。"
+    },
+    {
+      "id": "web-github-trending",
+      "name": "GitHub Trending 每日榜单",
+      "url": "https://github.com/trending?since=daily",
+      "type": "web",
+      "category": "AI工具",
+      "enabled": true,
+      "note": "v1.5 新增——抓取 GitHub 每日 trending，过滤 AI 相关项目（按需人工筛选 ≥100 star 的工具）。"
+    }
+  ]
+}

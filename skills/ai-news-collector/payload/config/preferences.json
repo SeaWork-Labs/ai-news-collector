@@ -1,0 +1,412 @@
+{
+  "version": "1.5",
+  "description": "用户偏好模型 - 通过反馈逐步学习，控制早报内容分布（v1.1 新增 workflow_tools + pm_agent_tools 两个维度；v1.3 调高 PM/工作流/Agent 维度权重至 0.92-0.95，扩充 Agent 维度新增 Skill 推荐与场景关键词；v1.5 新增 ai_tools 维度）",
+  "last_updated": "",
+  "distribution_ratio": {
+    "preference": 0.8,
+    "exploration": 0.2,
+    "description": "80%偏好领域 + 20%新领域探索（用户反馈：压缩数量后更多给偏好领域）"
+  },
+  "display_target": 20,
+  "display_quality_filter": {
+    "description": "质量筛选标准：①是否讲前沿信息/新方法 ②是否表达新的思维/工作方法 ③是否能真正教会什么。排除标题党、浅显共识、重复话题",
+    "reject_patterns": [
+      "标题党用词（爆炸/震惊/颠覆）",
+      "纯算力堆叠/数据中心投资新闻",
+      "纯科学/数学研究类新闻（晶体结构、弦论、菲尔兹奖等离工作远）",
+      "融资新闻除非有产品/技术里程碑意义",
+      "速览/早报类合集资讯（信息密度低）",
+      "行业八卦/人事动荡（除非影响技术路线）",
+      "AI技术类若只讲学术突破、不带落地场景，视为低优先级",
+      "产品经理类若主讲代码实现细节（while循环/while语句/AI 循环写代码/Loop Engineering 等技术实现视角），即使冠以 PM 视角也不入选——PM 关注的是方法/流程/模板，不是代码本身"
+    ]
+  },
+  "preferred_topics": {
+    "ai_models": {
+      "weight": 0.75,
+      "priority_keywords": [
+        "产品落地",
+        "商业化",
+        "成本",
+        "经济性",
+        "token",
+        "定价",
+        "B端",
+        "G端",
+        "政务",
+        "企业",
+        "SaaS",
+        "MaaS",
+        "价格",
+        "降价",
+        "降价",
+        "降本",
+        "选型",
+        "采购",
+        "对比",
+        "性价比"
+      ],
+      "keywords": [
+        "模型能力",
+        "模型突破",
+        "模型升级",
+        "推理能力",
+        "上下文",
+        "多模态",
+        "场景影响",
+        "应用场景",
+        "落地",
+        "成本",
+        "价格",
+        "选型",
+        "经济性",
+        "MaaS",
+        "Token",
+        "降价",
+        "降本"
+      ],
+      "dedup_keywords": [
+        "撕碎叙事",
+        "撕碎",
+        "杰文斯",
+        "参数膨胀",
+        "拼参数"
+      ],
+      "description": "大模型能力提升对工作场景的实质影响（关注能力跃迁 → 商业落地/成本/选型/采购决策）。v1.3 收紧 keywords：去掉 GPT/Claude/Gemini/大模型/LLM 等通用词（这些词任何 AI 资讯都会命中导致虚高），只保留「能力跃迁→商业场景」的精准词。纯学术研究类（晶体结构、弦论、菲尔兹奖等）已被排除。"
+    },
+    "ai_products": {
+      "weight": 0.95,
+      "keywords": [
+        "AI产品",
+        "AI应用",
+        "AI Agent",
+        "AI工具",
+        "AI助理",
+        "AI助手",
+        "办公AI",
+        "产品发布",
+        "工作方式",
+        "工作流",
+        "协作",
+        "提效",
+        "产品变革",
+        "AI+产品",
+        "AI对产品经理"
+      ],
+      "scenario_weights": {
+        "toG": 1.05,
+        "toG+toB": 1.05,
+        "toB": 1.1,
+        "toB+toG": 1.0,
+        "toB+toC": 0.85,
+        "toC+toB": 0.65,
+        "toC+toG": 0.3,
+        "toC": 0.2,
+        "通用": 0.55,
+        "_history": {
+          "2026-07-15": {
+            "toG": 1.3,
+            "toG+toB": 1.25,
+            "toB": 1.2,
+            "toB+toG": 1.15,
+            "note": "初始版本，toG 系列最高"
+          },
+          "2026-09-02": {
+            "toG": 1.05,
+            "toG+toB": 1.05,
+            "toB": 1.1,
+            "toB+toG": 1.0,
+            "note": "用户反馈 toG 占比偏高，从最高三档下调为次高，toB 仍为 AI 产品类主场景"
+          }
+        }
+      },
+      "description": "AI产品落地与对产品经理工作方式/形式的变革（最高优先级）。toB/toG 场景优先于 toC。"
+    },
+    "pm_related": {
+      "weight": 0.92,
+      "keywords": [
+        "产品经理",
+        "产品设计",
+        "用户体验",
+        "需求分析",
+        "产品策略",
+        "产品规划",
+        "B端产品",
+        "SaaS",
+        "PRD",
+        "原型",
+        "用户研究"
+      ],
+      "description": "产品经理相关方法论与AI时代产品工作流变革"
+    },
+    "tog_platform": {
+      "weight": 0.72,
+      "weight_change_history": [
+        {
+          "date": "2026-07-15",
+          "from": null,
+          "to": 0.9,
+          "reason": "toG 初始权重，toB/toG 优先于 toC 偏好首次落地"
+        },
+        {
+          "date": "2026-09-02",
+          "from": 0.9,
+          "to": 0.72,
+          "reason": "用户反馈 toG 占比偏高，下调到低于 ai_models(0.75)，但仍作为独立板块保留而非合并到行业动态"
+        }
+      ],
+      "keywords": [
+        "政务",
+        "toG",
+        "政府",
+        "智慧城市",
+        "数字政府",
+        "政务服务平台",
+        "企业服务",
+        "产业互联网",
+        "数字化政务"
+      ],
+      "description": "toG企业服务平台建设。2026-09-02 用户反馈占比偏高，从 0.90 下调至 0.72，但仍作为独立板块保留。"
+    },
+    "ai_tools": {
+      "weight": 0.88,
+      "scope": "new_ai_tools_only",
+      "scope_note": "v1.5 新增——只收录近期'新颖的 AI 工具/开源工具'类资讯（GitHub trending / Hugging Face Spaces / 新 Chrome 扩展 / 桌面 AI 工具 / 开发者新工具 等）。排除：① 主流工具的新版本（Dify/扣子 1.x→2.x 应归入 workflow_tools）；② AI Coding IDE（Cursor/Claude Code 应归入 pm_agent_tools）。决策准则：新 + 通用 + 有演示/试用入口。",
+      "keywords": [
+        "新工具",
+        "新发布",
+        "开源工具",
+        "AI 工具",
+        "新 AI",
+        "GitHub trending",
+        "开源项目",
+        "Chrome 扩展",
+        "VSCode 插件",
+        "桌面应用",
+        "page-agent",
+        "Page Agent",
+        "新框架",
+        "AI 框架",
+        "AI 开源",
+        "新 SDK",
+        "新库",
+        "demo",
+        "Demo",
+        "试用",
+        "体验",
+        "Hugging Face",
+        "Spaces"
+      ],
+      "priority_keywords": [
+        "GitHub trending",
+        "新发布",
+        "开源",
+        "新工具",
+        "AI 工具",
+        "page-agent",
+        "新框架",
+        "新 SDK"
+      ],
+      "abstract_template": {
+        "type": "亮点→场景",
+        "structure": "亮点：[工具的核心能力/独特之处，含关键特性/技术栈/差异化]。适用场景：[这个工具能直接用在哪些工作场景/对日常工作有什么潜在帮助]。",
+        "requirements": "摘要必须回答'这个工具能用来干什么'和'对我（PM/PM 协同/AI 办公/知识管理）有没有潜在帮助'；优先包含试用入口链接、GitHub star 数、技术栈标签；不收录纯 Coding 工具（应归入 pm_agent_tools）"
+      },
+      "description": "v1.5 新增——近期新颖 AI 工具/开源工具板块。不限 toB/toC/toG，只看'新不新'和'对工作有没有潜在帮助'。典型对象：阿里 page-agent、GitHub 24h 内 ≥100 star 的新工具、Hugging Face 热门 Spaces、新的 Chrome 扩展/桌面端 AI 工具。"
+    },
+    "workflow_tools": {
+      "weight": 0.95,
+      "keywords": [
+        "Dify",
+        "扣子",
+        "Coze",
+        "工作流搭建",
+        "工作流编排",
+        "低代码AI",
+        "知识流水线",
+        "Agent协作",
+        "多Agent",
+        "Agent团队",
+        "节点编排",
+        "触发节点",
+        "条件分支",
+        "LLM节点",
+        "工具调用",
+        "RAG管道",
+        "知识库流水线",
+        "Dify插件",
+        "Coze插件",
+        "智能体编排"
+      ],
+      "priority_keywords": [
+        "工作流搭建",
+        "节点编排",
+        "多Agent协作",
+        "知识流水线",
+        "自动化流程",
+        "实战教程",
+        "实操",
+        "案例",
+        "上手"
+      ],
+      "abstract_template": {
+        "type": "能力→场景",
+        "structure": "能力提升：[Dify/扣子的具体新功能或技巧，含关键操作步骤]。场景影响：[这个技巧/功能对搭建效率、自动化程度、团队协作带来的具体提升]。",
+        "requirements": "摘要必须包含可复现的操作步骤或配置要点，优先包含节点数量/时间节省等量化数据"
+      },
+      "description": "Dify、扣子Coze等低代码AI工作流平台的搭建技巧、节点编排方法、多Agent协作模式。摘要强调「技巧→效率提升」因果链。"
+    },
+    "pm_agent_tools": {
+      "weight": 0.95,
+      "scope": "all_agent_tools",
+      "scope_note": "v1.4 重新定位：不再只收集 Skill 资讯，而是覆盖所有 AI Agent 工具（SeaWork / Qoder / TRAE Work / Cursor / Claude Code / SeaWork / Devin / AutoGen / CrewAI 等）的新版本功能、对比、提效技巧、Skill 推荐。",
+      "keywords": [
+        "Agent 工具",
+        "AI 智能体",
+        "AI Agent 工具",
+        "Agent 工具对比",
+        "Agent 工具推荐",
+        "SeaWork",
+        "Qoder",
+        "QoderWork",
+        "TRAE Work",
+        "Cursor",
+        "Claude Code",
+        "SeaWork",
+        "Devin",
+        "AutoGen",
+        "CrewAI",
+        "产品经理AI",
+        "AI助手",
+        "AI办公",
+        "智能助理",
+        "自动化工具",
+        "AI效率工具",
+        "ClawBot",
+        "Agent编排",
+        "subagent",
+        "专家团",
+        "expert",
+        "MCP工具",
+        "定时任务",
+        "远程操控",
+        "竞品调研",
+        "数据分析AI",
+        "报告生成AI",
+        "技能推荐",
+        "SkillHub"
+      ],
+      "skill_keywords": [
+        "Skill推荐",
+        "技能推荐",
+        "技能包",
+        "SkillHub",
+        "Skills市场",
+        "必备技能",
+        "必装技能",
+        "Skill安装",
+        "Skill安装教程",
+        "skill合集",
+        "Skill用法",
+        "Skill实战",
+        "Skill评测",
+        "Skill测评"
+      ],
+      "scene_keywords": [
+        "PRD生成",
+        "需求文档",
+        "原型设计",
+        "竞品分析",
+        "竞品调研",
+        "产品周报",
+        "产品复盘",
+        "用户调研",
+        "用户访谈",
+        "产品规划",
+        "Roadmap",
+        "数据看板",
+        "PPT生成",
+        "Excel处理",
+        "Word文档",
+        "报告生成",
+        "会议纪要",
+        "合同审查",
+        "合规审查",
+        "工作汇报",
+        "方案撰写",
+        "市场调研",
+        "数据分析",
+        "图表生成"
+      ],
+      "priority_keywords": [
+        "产品经理",
+        "新版本",
+        "新功能",
+        "使用技巧",
+        "实操",
+        "效率提升",
+        "工作流",
+        "自动化",
+        "对比",
+        "选型",
+        "Skill推荐",
+        "必装技能",
+        "技能包"
+      ],
+      "abstract_template": {
+        "type": "变革→影响",
+        "structure": "变革点：[工具的新版本功能或使用技巧/适配工作场景的Skill推荐，含关键操作说明或Skill名称与适用场景]。对产品经理的影响：[该功能/技巧/Skill如何改变PM的日常工作流程，含具体节省的时间或提效数据]。",
+        "requirements": "摘要必须回答「这个工具功能/这个Skill对PM具体有什么用」，优先包含操作步骤、场景案例、效率对比数据；Skill推荐类条目必须明确写出 Skill 名称、适用场景、安装方式"
+      },
+      "description": "面向产品经理的 AI Agent 工具生态：v1.4 重新定位为覆盖所有 AI Agent 工具（SeaWork / Qoder / TRAE Work / Cursor / Claude Code / SeaWork / Devin / AutoGen / CrewAI 等）的新版本功能、使用技巧、横向对比 + 适配 PM 工作场景的 Skill 推荐。摘要强调「新功能/Skill→PM 工作效率提升」。"
+    }
+  },
+  "excluded_topics": {
+    "keywords": [
+      "AI编程",
+      "AI编码",
+      "AI coding",
+      "AI代码",
+      "代码生成",
+      "编程工具",
+      "Copilot",
+      "Codex",
+      "Cursor",
+      "AI IDE",
+      "编码辅助",
+      "自动编程",
+      "AI写代码",
+      "代码助手",
+      "晶体结构",
+      "弦论",
+      "菲尔兹奖",
+      "拓扑",
+      "凝聚态",
+      "高能物理",
+      "数学证明",
+      "纯学术",
+      "弦理论",
+      "Loop Engineering",
+      "loop engineering",
+      "while 循环",
+      "while循环",
+      "AI 循环",
+      "AI循环"
+    ],
+    "description": "用户明确不想看到的话题关键词（通过反馈逐步填充）。含 AI 编程、纯科学/数学研究类、AI 循环/Loop Engineering 等偏技术开发视角的 PM 类资讯（PM 关注方法/流程，不关注代码实现）。"
+  },
+  "feedback_history": [],
+  "statistics": {
+    "total_runs": 0,
+    "total_items_collected": 0,
+    "total_items_filtered": 0
+  },
+  "freshness": {
+    "description": "资讯新鲜度控制。优先近 7 天，>max_age_days 直接剔除。7-30 天降权后再参与评分，0-7 天满分。",
+    "max_age_days": 30,
+    "optimal_window_days": 7,
+    "grace_window_days": 14,
+    "decay_window_days": 30,
+    "older_action": "drop"
+  }
+}
